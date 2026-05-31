@@ -131,30 +131,69 @@ function useFadeIn(threshold = 0.12) {
 
 function Navbar() {
   const [scrolled, setScrolled] = useState(false)
+  const [menuOpen, setMenuOpen] = useState(false)
+
   useEffect(() => {
     const h = () => setScrolled(window.scrollY > 30)
     window.addEventListener('scroll', h)
     return () => window.removeEventListener('scroll', h)
   }, [])
 
+  const close = () => setMenuOpen(false)
+
   return (
-    <nav className={`navbar${scrolled ? ' scrolled' : ''}`}>
-      <div className="nav-logo">
-        swana<span className="dot">.</span>dev
-      </div>
-      <ul className="nav-links">
-        <li><a href="#about">About</a></li>
-        <li><a href="#stack">Stack</a></li>
-        <li><a href="#projects">Work</a></li>
-        <li><a href="#experience">Experience</a></li>
-        <li>
-          <a href="/Resume.pdf" download="Swana_Dev_Resume.pdf" className="nav-resume">
+    <>
+      <nav className={`navbar${scrolled ? ' scrolled' : ''}`}>
+        <div className="nav-logo">
+          swana<span className="dot">.</span>dev
+        </div>
+
+        {/* Desktop links */}
+        <ul className="nav-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#stack">Stack</a></li>
+          <li><a href="#projects">Work</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li>
+            <a href="/Resume.pdf" download="Swana_Dev_Resume.pdf" className="nav-resume">
+              📄 Resume
+            </a>
+          </li>
+          <li><a href="#contact" className="nav-cta">Hire Me</a></li>
+        </ul>
+
+        {/* Hamburger button */}
+        <button
+          className={`hamburger${menuOpen ? ' open' : ''}`}
+          onClick={() => setMenuOpen(o => !o)}
+          aria-label="Toggle menu"
+        >
+          <span />
+          <span />
+          <span />
+        </button>
+      </nav>
+
+      {/* Mobile menu */}
+      <div className={`mobile-menu${menuOpen ? ' open' : ''}`}>
+        <a href="#about" onClick={close}>About</a>
+        <a href="#stack" onClick={close}>Tech Stack</a>
+        <a href="#projects" onClick={close}>Work</a>
+        <a href="#education" onClick={close}>Education</a>
+        <a href="#experience" onClick={close}>Experience</a>
+        <div className="mobile-menu-actions">
+          <a href="/Resume.pdf" download="Swana_Dev_Resume.pdf" className="btn-outline" onClick={close}>
             📄 Resume
           </a>
-        </li>
-        <li><a href="#contact" className="nav-cta">Hire Me</a></li>
-      </ul>
-    </nav>
+          <a href="#contact" className="btn-fill" onClick={close}>
+            Hire Me
+          </a>
+        </div>
+      </div>
+
+      {/* Backdrop */}
+      {menuOpen && <div className="menu-backdrop" onClick={close} />}
+    </>
   )
 }
 
